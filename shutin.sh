@@ -9,10 +9,22 @@ for ((i = 0; i < total; i++)); do
     sleep 60
 done
 
-for i in {10..1}; do
-    echo "SHUTTING DOWN IN $i SECONDS"
-    sleep 1
+# # keeping this for comparison with new version
+# for i in {10..1}; do
+#     echo "SHUTTING DOWN IN $i SECONDS"
+#     sleep 1
+# done
+
+echo
+for i in {9..0}; do
+    echo -n "SHUTTING DOWN IN ~$i   SECONDS "
+    for ms in {8..0}; do # one loop is missing to compensate for forking `sleep`
+        echo -en "\b\b\b\b\b\b\b\b\b\b\b.$ms SECONDS "
+        sleep 0.1
+    done
+    echo -en '\r'
 done
+echo
 
 # System recognition
 # if command -v cygpath &>/dev/null; then
