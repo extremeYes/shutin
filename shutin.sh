@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 
-total=${1?Usage: $0 <minutes>}
+if (( $# != 1 )) || ! [[ "$1" =~ ^[0-9]+$ ]]; then
+    echo "Usage: $0 <minutes>"
+    echo "Must enter a positive integer."
+    exit 1
+fi
+
+total=$1
 
 echo "shutting down in $total minutes"
 
