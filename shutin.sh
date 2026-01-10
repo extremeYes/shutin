@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-total=${1?Usage: $0 (minutes)}
+total=${1?Usage: $0 <minutes>}
 
 echo "shutting down in $total minutes"
 
